@@ -103,6 +103,7 @@ The app is for someone who needs to communicate a short, simple message face-to-
 - No frontend framework, backend, account system, or external data service is required for the MVP.
 - Keep the emoji list local to the app so the picker does not depend on a remote API.
 - Include the PWA manifest, app icons, and service worker needed for installation and offline launch.
+- Offer a discreet Install app button in the header when a native installation mechanism or iOS installation instructions are available. Show no automatic installation dialog, and hide installation controls in installed app mode.
 - When installed, launch in full-screen mode where the operating system and browser support it. In a regular browser tab, a large in-page display is sufficient; hiding browser chrome is not required.
 
 ## 10. MVP acceptance criteria

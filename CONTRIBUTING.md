@@ -36,6 +36,7 @@ Use a current mobile browser or its device emulator. For PWA tests, serve throug
 - [ ] Back, browser Back, keyboard navigation, and returning to the input work correctly.
 - [ ] Both views remain usable in portrait and landscape orientations.
 - [ ] The app installs where supported and can reopen offline after a successful initial online load.
+- [ ] The Install app button opens the native prompt when supported, shows the instructions on iOS, and is hidden when running as an installed app. Canceling installation leaves the app usable.
 - [ ] A changed cache version refreshes the installed app after deployment.
 
 Automated tests use a DOM test double and verify logic and assets; they do not replace these real-browser checks.

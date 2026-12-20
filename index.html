@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="./emoji-catalog.js" defer></script>
+  <script src="./install.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -21,8 +22,27 @@
     <header class="app-header">
       <img class="brand-icon" src="./icons/icon-192.png" alt="" width="40" height="40">
       <h1>BumpMessage</h1>
+      <button id="install-button" class="install-button" type="button" aria-controls="install-help" aria-expanded="false" hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </svg>
+        Install app
+      </button>
     </header>
     <p class="tagline"><strong>Say it without saying a word.</strong></p>
+    <section id="install-help" class="install-help" aria-labelledby="install-help-title" hidden>
+      <div class="install-help-heading">
+        <h2 id="install-help-title">Add to your Home Screen</h2>
+        <button id="install-help-close" class="install-help-close" type="button" aria-label="Close installation instructions">×</button>
+      </div>
+      <ol>
+        <li>In Safari, tap the <svg class="install-share-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M8 9H5v12h14V9h-3"/></svg> <strong>Share</strong> button (in the page menu on some versions).</li>
+        <li>Choose <strong>Add to Home Screen</strong>.</li>
+        <li>Enable <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li>
+      </ol>
+      <p>Open BumpMessage in Safari if your current browser does not offer these options.</p>
+    </section>
+    <p id="install-status" class="install-status" role="status" tabindex="-1"></p>
 
     <div class="tabs" role="tablist" aria-label="Message type">
       <button id="smiley-tab" class="tab" type="button" role="tab"

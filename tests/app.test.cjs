@@ -112,7 +112,7 @@ test('service worker pre-caches the app shell and all picker artwork', () => {
   assert.equal(new Set(cache).size, cache.length);
   for (const asset of cache) assert.ok(exists(asset), `Missing cached asset: ${asset}`);
   for (const { asset } of loadCatalog()) assert.ok(cache.includes(asset), asset);
-  for (const asset of ['./index.html', './app.js', './emoji-catalog.js', './styles.css', './manifest.webmanifest']) {
+  for (const asset of ['./index.html', './app.js', './emoji-catalog.js', './install.js', './styles.css', './manifest.webmanifest']) {
     assert.ok(cache.includes(asset), asset);
   }
 });

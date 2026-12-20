@@ -65,10 +65,10 @@ Simply opening `index.html` also lets you try the core interface, but service wo
 
 Open an HTTPS-hosted BumpMessage instance in a supported mobile browser.
 
-- **Android (Chrome):** open the browser menu and choose **Install app** or **Add to Home screen**, if available.
-- **iPhone (Safari):** open the Share menu and choose **Add to Home Screen**.
+- **Android (Chrome) and supported desktop browsers:** tap **Install app** in the header to open the native installation prompt. If the button is unavailable, check your browser's install menu.
+- **iPhone/iPad:** tap **Install app** for the step-by-step guide, then use Safari's Share menu and choose **Add to Home Screen**. Enable **Open as Web App** if the option is shown.
 
-The exact installation labels and full-screen behavior depend on your browser and operating system. Allow the initial online load to complete before using the installed app offline.
+The exact installation labels and full-screen behavior depend on your browser and operating system. The button is hidden in installed app mode; support for direct installation varies by browser. Allow the initial online load to complete before using the installed app offline.
 
 ## Deployment
 
@@ -100,6 +100,7 @@ BumpMessage/
 ├── index.html             # Application entry point
 ├── styles.css             # Layout, responsive styling and display modes
 ├── app.js                 # Navigation, rendering and text fitting
+├── install.js             # Native installation prompt and iOS installation guide
 ├── emoji-catalog.js       # Shared picker catalog and SVG path mapping
 ├── emojis/                # 76 SVG assets, license and source attribution
 ├── icons/                 # App, home-screen and maskable icons

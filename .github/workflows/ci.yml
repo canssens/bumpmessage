@@ -25,6 +25,7 @@ jobs:
         run: |
           node --check app.js
           node --check emoji-catalog.js
+          node --check install.js
           node --check sw.js
       - name: Run tests
         run: node --test
