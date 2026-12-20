@@ -1,0 +1,25 @@
+# Local tooling and workspace configuration
+.agents/
+.codex/
+.aws/
+.vscode/
+.idea/
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated files and dependencies
+node_modules/
+coverage/
+generated_images/
+*.log
+*.tmp
+
+# Operating system/editor metadata
+.DS_Store
+Thumbs.db
+*.swp
