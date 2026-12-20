@@ -1,5 +1,7 @@
 :root {
   color-scheme: light;
+  /* Preserve the intended palette and SVG emoji colors under automatic dark themes. */
+  color-scheme: only light;
   --bg: #fff;
   --accent-bg: #f5f7fa;
   --text: #17191c;

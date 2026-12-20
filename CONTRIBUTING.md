@@ -36,6 +36,7 @@ Use a current mobile browser or its device emulator. For PWA tests, serve throug
 - [ ] Each quick message opens immediately and Back returns to the text picker without changing the existing draft. Check that the buttons fit on a narrow phone screen and work offline.
 - [ ] Back, browser Back, keyboard navigation, and returning to the input work correctly.
 - [ ] Both views remain usable in portrait and landscape orientations.
+- [ ] With the system or browser dark theme enabled, the application retains its light appearance and the SVG emoji colors remain unchanged on browsers supporting the automatic-darkening opt-out (including a check on Samsung Internet where available).
 - [ ] The app installs where supported and can reopen offline after a successful initial online load.
 - [ ] The Install app button opens the native prompt when supported, shows the instructions on iOS, and is hidden when running as an installed app. Canceling installation leaves the app usable.
 - [ ] A changed cache version refreshes the installed app after deployment.

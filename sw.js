@@ -2,7 +2,7 @@
 
 importScripts("./emoji-catalog.js");
 
-const CACHE = "bumpmessage-v8";
+const CACHE = "bumpmessage-v9";
 const SIMPLE_CSS = "https://cdn.simplecss.org/simple.min.css";
 const APP_SHELL = [
   "./",

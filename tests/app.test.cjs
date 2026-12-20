@@ -103,6 +103,14 @@ test('manifest declares existing app icons with the correct PNG dimensions', () 
   }
 });
 
+test('the app explicitly opts out of automatic darkening', () => {
+  const html = read('index.html');
+  const declaration = '<meta name="color-scheme" content="only light">';
+  assert.ok(html.includes(declaration));
+  assert.ok(html.indexOf(declaration) < html.indexOf('rel="stylesheet"'));
+  assert.match(read('styles.css'), /:root\s*\{[^}]*color-scheme:\s*only light\s*;/);
+});
+
 test('service worker pre-caches the app shell and all picker artwork', () => {
   const context = vm.createContext({ self: { addEventListener() {} }, importScripts(file) {
     run(context, file);
@@ -171,7 +179,7 @@ test('text display preserves words, newlines and plain-text input after going ba
   assert.equal(input.value, value);
 });
 
-test('all 20 quick messages open immediately without editing the input', () => {
+test('all quick messages open immediately without editing the input', () => {
   const app = createApp();
   app['text-tab'].handlers.click();
   const buttons = app['quick-message-grid'].children;
@@ -179,7 +187,7 @@ test('all 20 quick messages open immediately without editing the input', () => {
     'I love you!', 'Miss you!', "You're the best!", 'Marry me?', 'Big hug!',
     'Amazing!', 'Incredible!', 'Awesome!', 'Congratulations!', 'Happy Birthday!',
     "Let's go!", 'You got this!', 'Never give up!', 'Well done!', 'Go for it!',
-    'Hello!', 'Thank you!', 'I agree!', 'OMG!', 'Wow!'
+    'Hello!', 'Thank you!', 'I agree!', 'OMG!', 'Wow!', '5 min left', '1 min left'
   ]);
   const input = app['message-input'];
   for (const draft of ['', 'My custom message']) {
