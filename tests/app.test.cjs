@@ -42,7 +42,7 @@ class Element {
   set textContent(value) { this.children = [{ textContent: value }]; }
 }
 
-function createApp() {
+function createApp(initialEntries = [{}]) {
   const elements = new Map();
   const document = {
     getElementById(id) {
@@ -60,7 +60,7 @@ function createApp() {
     scrollTo() {}
   };
   const history = {
-    entries: [{}],
+    entries: [...initialEntries],
     get state() { return this.entries.at(-1); },
     replaceState(state) { this.entries[this.entries.length - 1] = state; },
     pushState(state) { this.entries.push(state); },
@@ -169,4 +169,47 @@ test('text display preserves words, newlines and plain-text input after going ba
   app['back-button'].handlers.click();
   assert.equal(app['text-panel'].hidden, false);
   assert.equal(input.value, value);
+});
+
+test('all 20 quick messages open immediately without editing the input', () => {
+  const app = createApp();
+  app['text-tab'].handlers.click();
+  const buttons = app['quick-message-grid'].children;
+  assert.deepEqual(buttons.map(button => button.textContent), [
+    'I love you!', 'Miss you!', "You're the best!", 'Marry me?', 'Big hug!',
+    'Amazing!', 'Incredible!', 'Awesome!', 'Congratulations!', 'Happy Birthday!',
+    "Let's go!", 'You got this!', 'Never give up!', 'Well done!', 'Go for it!',
+    'Hello!', 'Thank you!', 'I agree!', 'OMG!', 'Wow!'
+  ]);
+  const input = app['message-input'];
+  for (const draft of ['', 'My custom message']) {
+    input.value = draft;
+    input.handlers.input();
+    for (const button of buttons) {
+      assert.equal(button.type, 'button');
+      button.handlers.click();
+      assert.equal(app['display-view'].hidden, false);
+      assert.equal(app.picker.hidden, true);
+      assert.equal(app['display-message'].textContent, button.textContent);
+      assert.equal(app['display-message'].classList.contains('is-emoji'), false);
+      app['back-button'].handlers.click();
+      assert.equal(app['display-view'].hidden, true);
+      assert.equal(app['text-panel'].hidden, false);
+      assert.equal(input.value, draft);
+      assert.equal(app['character-count'].textContent, draft.length + ' / 50');
+    }
+  }
+});
+
+test('reloading a quick message display preserves the separate text draft', () => {
+  const app = createApp([
+    { bumpMessage: true, view: 'picker', mode: 'text' },
+    { bumpMessage: true, view: 'display', mode: 'text', value: 'Amazing!', draft: 'My draft' }
+  ]);
+  assert.equal(app['display-view'].hidden, false);
+  assert.equal(app['display-message'].textContent, 'Amazing!');
+  app['back-button'].handlers.click();
+  assert.equal(app['text-panel'].hidden, false);
+  assert.equal(app['message-input'].value, 'My draft');
+  assert.equal(app['character-count'].textContent, '8 / 50');
 });

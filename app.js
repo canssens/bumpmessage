@@ -1,6 +1,12 @@
 "use strict";
 
 const MAX_CHARACTERS = 50;
+const QUICK_MESSAGES = [
+  "I love you!", "Miss you!", "You're the best!", "Marry me?", "Big hug!",
+  "Amazing!", "Incredible!", "Awesome!", "Congratulations!", "Happy Birthday!",
+  "Let's go!", "You got this!", "Never give up!", "Well done!", "Go for it!",
+  "Hello!", "Thank you!", "I agree!", "OMG!", "Wow!", "5 min left", "1 min left"
+];
 
 const picker = document.getElementById("picker");
 const categories = document.getElementById("emoji-categories");
@@ -12,6 +18,7 @@ const form = document.getElementById("message-form");
 const input = document.getElementById("message-input");
 const counter = document.getElementById("character-count");
 const error = document.getElementById("message-error");
+const quickMessageGrid = document.getElementById("quick-message-grid");
 const displayView = document.getElementById("display-view");
 const stage = document.getElementById("display-stage");
 const message = document.getElementById("display-message");
@@ -87,6 +94,20 @@ function renderEmojis() {
   }
 }
 
+function renderQuickMessages() {
+  for (const value of QUICK_MESSAGES) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quick-message-button";
+    button.textContent = value;
+    button.addEventListener("click", () => {
+      clearError();
+      openDisplay("text", value, "", button);
+    });
+    quickMessageGrid.append(button);
+  }
+}
+
 function clearError() {
   error.textContent = "";
   input.removeAttribute("aria-invalid");
@@ -153,10 +174,11 @@ function showDisplay(state, focus = true) {
   if (focus) backButton.focus({ preventScroll: true });
 }
 
-function openDisplay(mode, value, label = "") {
+function openDisplay(mode, value, label = "", source = document.activeElement) {
   sourceScroll = window.scrollY;
-  returnFocus = document.activeElement;
+  returnFocus = source;
   const state = { bumpMessage: true, view: "display", mode, value, label };
+  if (mode === "text") state.draft = input.value;
   history.pushState(state, "");
   showDisplay(state);
 }
@@ -180,6 +202,7 @@ function goBack() {
 }
 
 renderEmojis();
+renderQuickMessages();
 
 smileyTab.addEventListener("click", () => selectMode("smiley"));
 textTab.addEventListener("click", () => selectMode("text"));
@@ -241,7 +264,7 @@ const initialState = history.state;
 if (initialState?.bumpMessage && initialState.view === "display") {
   selectMode(initialState.mode, false);
   if (activeMode === "text") {
-    input.value = initialState.value;
+    input.value = initialState.draft ?? initialState.value;
     updateCounter();
   }
   showDisplay(initialState, false);

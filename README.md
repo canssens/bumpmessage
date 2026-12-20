@@ -31,6 +31,7 @@ Use it to cheer on a friend, send a silent hello across a room, celebrate a mome
 | --- | --- |
 | **Smiley mode** | Choose from 76 colorful Noto Emoji illustrations, grouped by feelings, reactions, celebrations, and symbols. |
 | **Text mode** | Display a custom message of up to 50 characters. The font adjusts to the available space while keeping words intact. |
+| **Quick messages** | Choose from 20 ready-to-display phrases with a single tap, without typing or changing your custom message. |
 | **Sharp at any size** | Local SVG emoji artwork stays crisp when enlarged. |
 | **Mobile-first** | A high-contrast display adapts to portrait and landscape, with large touch targets and keyboard-accessible controls. |
 | **Installable PWA** | Add BumpMessage to your home screen and launch it in full-screen mode where supported. |
@@ -59,6 +60,7 @@ Simply opening `index.html` also lets you try the core interface, but service wo
 
 - Select **Smiley** and tap any illustration to enlarge it immediately.
 - Or select **Text**, enter your message, and tap **OK**.
+- Tap any **Quick messages** button below the text form to display the phrase immediately.
 - Use **Back** to return to the picker or edit your existing message.
 
 ## Install on your phone

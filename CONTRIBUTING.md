@@ -33,6 +33,7 @@ Use a current mobile browser or its device emulator. For PWA tests, serve throug
 - [ ] Every category renders and selecting a smiley opens the matching SVG at a large size.
 - [ ] A long word, a hyphenated word, and a multiline message fit without splitting words or clipping.
 - [ ] Empty input is rejected and text is limited to 50 characters, including emoji and composed text input.
+- [ ] Each quick message opens immediately and Back returns to the text picker without changing the existing draft. Check that the buttons fit on a narrow phone screen and work offline.
 - [ ] Back, browser Back, keyboard navigation, and returning to the input work correctly.
 - [ ] Both views remain usable in portrait and landscape orientations.
 - [ ] The app installs where supported and can reopen offline after a successful initial online load.

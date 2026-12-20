@@ -6,7 +6,7 @@
 
 ## 1. Product summary
 
-BumpMessage is a deliberately simple web app for showing a short message on a phone screen so another person can read it from a distance. A user either picks an emoji from a grid or enters a text message, then opens a high-visibility display view. A single Back action returns to the previous step so the user can choose another emoji or edit the text.
+BumpMessage is a deliberately simple web app for showing a short message on a phone screen so another person can read it from a distance. A user picks an emoji from a grid, enters a text message, or selects a ready-made phrase, then opens a high-visibility display view. A single Back action returns to the previous step so the user can choose another message or edit the text.
 
 ## 2. Goals
 
@@ -20,7 +20,6 @@ BumpMessage is a deliberately simple web app for showing a short message on a ph
 - Sending, sharing, or storing messages online.
 - User accounts, analytics, or a backend.
 - Images, voice, translation, custom fonts, or animated effects.
-- A catalogue of pre-written phrases.
 
 ## 4. Target users and context
 
@@ -39,8 +38,8 @@ The app is for someone who needs to communicate a short, simple message face-to-
 ### Show a text message
 
 1. The user opens **Text**.
-2. The user enters a message in a text field.
-3. The user taps **OK**.
+2. The user enters a message in a text field or chooses a ready-made phrase below the form.
+3. The user taps **OK** for custom text, or taps a phrase to display it immediately.
 4. The app opens the display view with the message centred in a large, highly legible font.
 5. The user taps **Back** to return to the text field; the previously entered message remains available for editing.
 
@@ -69,6 +68,8 @@ The app is for someone who needs to communicate a short, simple message face-to-
 - Treat the entry as plain text and display it as text, never as interpreted HTML.
 - The first version should support ordinary letters, punctuation, spaces, and emoji entered through the device keyboard.
 - Limit messages to 50 characters. Show a character count while the user types and prevent submission beyond the limit.
+- Offer 20 short, pre-written English phrases below the text form as large, accessible buttons in a responsive grid.
+- Selecting a quick message opens the display view immediately, without requiring confirmation or changing the custom text draft.
 
 ### 6.4 Message display
 
@@ -120,6 +121,7 @@ The app is for someone who needs to communicate a short, simple message face-to-
 10. The app can be installed as a PWA and its core screens and local emoji picker work offline after installation.
 11. An installed app launches in full-screen mode where supported; in a browser tab, the message uses a large in-page display.
 12. The phone screen is not required to stay awake while a message is displayed.
+13. All 20 quick messages can be opened in one tap, including offline; going back preserves any custom text draft.
 
 ## 11. Decisions for review
 
